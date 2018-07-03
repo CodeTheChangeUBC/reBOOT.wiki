@@ -8,7 +8,7 @@ Technologies Used (Installation Links):
 - [PostgreSQL](https://www.postgresql.org/download/)
 - [Heroku](https://devcenter.heroku.com/articles/heroku-cli#download-and-install)
 
-**Clone the repo using the link on the home page before doing anything**
+**Clone the repo using the [link](https://github.com/CodeTheChangeUBC/reBOOT) on the home page before doing anything**
 
 Please do the following:
 1. Install Python 2.7.15 from https://www.python.org/downloads/release/python-2715/
