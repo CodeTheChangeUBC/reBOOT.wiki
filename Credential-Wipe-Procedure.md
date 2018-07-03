@@ -1,6 +1,6 @@
 **Three most important credentials are: `SECRET_KEY`, `DATABASE_URL`, `CLOUDAMQP_URL`/`CLOUDAMQP_APIKEY`**
 
-The `SECRET_KEY` is used for:
+**The `SECRET_KEY` is used for:**
 
 - How to reset: Replace the old `SECRET_KEY` with the newly generated one using the script below.
 ```
@@ -12,14 +12,14 @@ SECRET_KEY = ''.join([random.SystemRandom().choice('abcdefghijklmnopqrstuvwxyz01
 - All PasswordResetView tokens.
 - Any usage of cryptographic signing, unless a different key is provided.
 
-The `DATABASE_URL` is used for:
+**The `DATABASE_URL` is used for:**
 
 - How to reset:
   1) If there are no data that needs to be reserved, going on Heroku and wipe the database.
   2) Otherwise, the existing data will have to be exported and imported after wiping the database.
 - Any read/write access to the database
 
-The `CLOUDAMQP_URL`/`CLOUDAMQP_APIKEY` are used for:
+**The `CLOUDAMQP_URL`/`CLOUDAMQP_APIKEY` are used for:**
 
 - How to reset:
   - Regenerate via Heroku dashboard
