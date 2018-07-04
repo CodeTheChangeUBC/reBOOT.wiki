@@ -15,7 +15,7 @@
   - [Windows] Download get-pip.py file. Install using `python install get-pip.py`.
 2. Install PostgreSQL. Linked above
 3. Open Terminal and Install virtualenv via `pip install virtualenv`
-4. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone guide](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
+4. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone the repo](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
 5. Without going inside the project, start a new virtual environment using `virtualenv [env_name]`
 6. Launch your virtualenv by `source [env_name]/bin/activate` 
   - [Windows] env_name/Scripts/activate
