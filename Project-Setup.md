@@ -1,4 +1,4 @@
-Technologies Used (+ Installation Links):
+### Technologies Used (+ Installation Links):
 - Django 1.11.X
 - [Python 2.7.X](https://www.python.org/downloads/release/python-2715/)
 - jQuery 3.X
@@ -8,24 +8,34 @@ Technologies Used (+ Installation Links):
 - [PostgreSQL](https://www.postgresql.org/download/)
 - [Heroku](https://devcenter.heroku.com/articles/heroku-cli#download-and-install)
 
-**Clone the repo using the [link](https://github.com/CodeTheChangeUBC/reBOOT) on the home page before doing anything**
+***
 
-Please do the following:
-1. Install Python 2.7.15 from https://www.python.org/downloads/release/python-2715/
-- [Windows] Download get-pip.py file. Install using `python install get-pip.py`.
-1. Install PostgreSQL. Linked above
-2. Install virtualenv using `pip install virtualenv` on Command Prompt/Terminal
-3. Start a new virtual environment using `virtualenv [env_name]`
-4. Launch your virtualenv by `source [env_name]/bin/activate` 
-- [Windows] env_name/Scripts/activate
-5. Clone the reBOOT repo using the instructions on [README](https://github.com/CodeTheChangeUBC/reBOOT)
-6. Change directory (cd) into repo and install dependencies using `pip install -r requirements.txt`
-7. Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link
-8. Type `rabbitmq-server` command on a terminal
-9. Type `celery worker -A reboot` in a new terminal after `source [env_name]/bin/activate` and cd'ing into the repo
-10. Launch the project by launching the environment and cd'ing into repo using `python manage.py runserver`
-11. Install Heroku CLI through the link above.
-12. Set up the `.env` as communicated separately via email.
-13. Hopefully it worked for you 👍 
+### Installation Guide:
+1. Install Python 2.7.15 and pip. Linked above
+  - [Windows] Download get-pip.py file. Install using `python install get-pip.py`.
+2. Install PostgreSQL. Linked above
+3. Open Terminal and Install virtualenv via `pip install virtualenv`
+4. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone guide](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
+5. Without going inside the project, start a new virtual environment using `virtualenv [env_name]`
+6. Launch your virtualenv by `source [env_name]/bin/activate` 
+  - [Windows] env_name/Scripts/activate
+7. Change directory (cd) into repo and install dependencies using `pip install -r requirements.txt`
+8. Make a local copy of the `.env.sample` file and rename it to `.env`
+9. _Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link_
+10. _Install Heroku CLI through the link above_
+
+Note: Steps 9, and 10 are OPTIONAL
+
+***
+
+### Project Launch Guide:
+1. Activate the virtualenv via `source [env_name]/bin/activate`
+  - [Windows] env_name/Scripts/activate
+2. _Type `rabbitmq-server` command on a different terminal (screen 2)_
+3. _Type `celery worker -A reboot` in another terminal (screen 3) after `source [env_name]/bin/activate` and cd'ing into the repo_
+4. Launch the project by using `python manage.py runserver`
+5. Hopefully it worked for you 👍
+
+Note: Steps 2, and 3 are OPTIONAL
   
   
