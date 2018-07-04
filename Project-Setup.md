@@ -29,12 +29,13 @@ Note: Steps 9, and 10 are OPTIONAL
 ***
 
 ### Project Launch Guide:
-1. Activate the virtualenv via `source [env_name]/bin/activate`
+1. Run your PostgreSQL local database
+2. Activate the virtualenv via `source [env_name]/bin/activate`
   - [Windows] env_name/Scripts/activate
-2. _Type `rabbitmq-server` command on a different terminal (screen 2)_
-3. _Type `celery worker -A reboot` in another terminal (screen 3) after `source [env_name]/bin/activate` and cd'ing into the repo_
-4. Launch the project by using `python manage.py runserver`
-5. Hopefully it worked for you 👍
+3. _Type `rabbitmq-server` command on a different terminal (screen 2)_
+4. _Type `celery worker -A reboot` in another terminal (screen 3) after `source [env_name]/bin/activate` and cd'ing into the repo_
+5. Launch the project by using `python manage.py runserver`
+6. Hopefully, it worked for you 👍
 
 Note: Steps 2, and 3 are OPTIONAL
   
