@@ -62,7 +62,7 @@ pip install -r requirements.txt
 
 ### Project Launch Guide:
 
-Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be run occasionally when there are database changes to be initialized or to be made.
+Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be run occasionally when there are database changes to be initialized or to be made. Step 6 will have to be run occassionally whenever there are changes to anything under `static/` folder or to be initialized.
 
 1. Run your PostgreSQL local database
 
@@ -93,12 +93,18 @@ cd reBOOT/
 python manage.py migrate
 ```
 
-6. Launch the project
+6. Collect staticfiles (This will probably the most common cause for server error 500 page showing up.)
+
+```bash
+python manage.py collectstatic --no-input
+```
+
+7. Launch the project
 
 ```bash
 python manage.py runserver
 ```
 
-7. Hopefully, it worked for you 👍
+8. Hopefully, it worked for you 👍
   
   
