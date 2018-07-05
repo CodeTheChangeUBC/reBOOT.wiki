@@ -5,7 +5,7 @@
 - Javascript
 - Celery
 - [RabbitMQ](https://www.rabbitmq.com/download.html)
-- [PostgreSQL](https://www.postgresql.org/download/)
+- [PostgreSQL 10.X](https://www.postgresql.org/download/)
 - [Heroku](https://devcenter.heroku.com/articles/heroku-cli#download-and-install)
 
 ***
@@ -16,8 +16,11 @@
     - [Windows] Download get-pip.py file. Install using: `python install get-pip.py`
     - [macOS] Follow the [this guide](http://docs.python-guide.org/en/latest/starting/install/osx/).
 
-2. Install PostgreSQL. Linked above
+2. Install PostgreSQL and initialize the default schema. Linked above
     - [macOS] Suggest using Postgres.app as it is a lot simpler. https://postgresapp.com/
+    - Initialize a default database with name `reboot` and superuser `root`
+    - [macOS] Try running the shell script `sh scripts/create_db.sh`. It may or may not work
+    - Otherwise, reference https://wiki.postgresql.org/wiki/First_steps
 3. Open Terminal and install virtualenv
 
 ```bash
@@ -31,19 +34,25 @@ virtualenv [env_name] # ie) virtualenv envreboot
 ```
 
 5. Launch your virtualenv
+
 ```bash
 # Windows
-[env_name]/Scripts/activate # ie) envreboot\Scripts\activate
+[env_name]\Scripts\activate # ie) envreboot\Scripts\activate
 # macOS / Linux
 source [env_name]/bin/activate # ie) source envreboot/Scripts/activate
 ```
+
 6. Change directory into repo and install dependencies
+
 ```bash
 cd reBOOT/
 pip install -r requirements.txt
 ```
+
 7. Make a local copy of the `.env.sample` file and rename it to `.env`
+
 8. _Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link_
+
 9. _Install Heroku CLI through the link above_
 
 Note: Steps 8, and 9 are optional.
@@ -51,32 +60,43 @@ Note: Steps 8, and 9 are optional.
 ***
 
 ### Project Launch Guide:
-
-Assuming the current directory is just outside of the project directory.
-
 1. Run your PostgreSQL local database
-2. Activate the virtualenv
+
+2. _Run a RabbitMQ server on a terminal (Sub-screen 1)_
+
 ```bash
-# Windows
-[env_name]/Scripts/activate # ie) envreboot\Scripts\activate
-# macOS / Linux
-source [env_name]/bin/activate # ie) source envreboot/Scripts/activate
+rabbitmq-server # Starts up the AMQP broker server
 ```
-3. Run a RabbitMQ server on a separate terminal (Screen 2)
+
+3. _Run a Celery worker on another terminal (Sub-screen 2) after activating virtualenv. Note: Step 3 always depends on step 2._
+
 ```bash
-rabbitmq-server
-```
-4. Run a Celery worker on another terminal (Screen 3) after activating virtualenv
-```
 # [env_name]/Scripts/activate OR source [env_name]/bin/activate
 cd reBOOT/
-celery worker -A reboot
+celery worker -A reboot # Starts the job worker
 ```
-5. Launch the project
-```bash
-```
-6. Hopefully, it worked for you 👍
 
-Note: Steps 3, and 4 are OPTIONAL
+4. Now onto the main terminal (Main 1). Activate virtualenv and cd into the project
+
+```bash
+# [env_name]/Scripts/activate OR source [env_name]/bin/activate
+cd reBOOT/
+```
+
+5. Run database migration
+
+```bash
+python manage.py migrate
+```
+
+6. Launch the project
+
+```bash
+python manage.py runserver
+```
+
+7. Hopefully, it worked for you 👍
+
+Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be ran ocassionally when there are database changes to be initialized or to be made.
   
   
