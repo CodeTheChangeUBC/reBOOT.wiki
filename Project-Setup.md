@@ -19,7 +19,7 @@
 2. Install PostgreSQL and initialize the default schema. Linked above
     - [macOS] Suggest using Postgres.app as it is a lot simpler. https://postgresapp.com/
     - Initialize a default database with name `reboot` and superuser `root`
-    - [macOS] Try running the shell script `sh scripts/create_db.sh`. It may or may not work
+    - [macOS] Try running the shell script `sh scripts/start_db.sh; sh scripts/create_db.sh` (A talented friend wrote it for another project). It may or may not work
     - Otherwise, reference https://wiki.postgresql.org/wiki/First_steps
 3. Open Terminal and install virtualenv
 
