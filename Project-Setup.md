@@ -11,6 +11,9 @@
 ***
 
 ### Installation Guide:
+
+Note: Steps 8, and 9 are optional.
+
 0. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone the repo](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
 1. Install Python 2.7.15 and pip. Linked above
     - [Windows] Download get-pip.py file. Install using: `python install get-pip.py`
@@ -55,11 +58,12 @@ pip install -r requirements.txt
 
 9. _Install Heroku CLI through the link above_
 
-Note: Steps 8, and 9 are optional.
-
 ***
 
 ### Project Launch Guide:
+
+Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be run occasionally when there are database changes to be initialized or to be made.
+
 1. Run your PostgreSQL local database
 
 2. _Run a RabbitMQ server on a terminal (Sub-screen 1)_
@@ -96,7 +100,5 @@ python manage.py runserver
 ```
 
 7. Hopefully, it worked for you 👍
-
-Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be ran ocassionally when there are database changes to be initialized or to be made.
   
   
