@@ -74,6 +74,7 @@ make migrate
 
 4. Exit the project via
 ```bash
+make exit
 ```
   
   
