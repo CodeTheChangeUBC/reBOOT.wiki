@@ -12,7 +12,7 @@
 
 ### Installation Guide:
 
-Note: Step 9 is optional.
+Note: Step 8 is optional.
 
 0. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone the repo](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
 1. Install Python 2.7.15 and pip. Linked above
@@ -46,23 +46,23 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-7. Make a local copy of the `.env.sample` file and rename it to `.env`
+6. Make a local copy of the `.env.sample` file and rename it to `.env`
 
-8. Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link
-
-9. _Install Heroku CLI through the link above_
+7. Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link
+8. _Install Heroku CLI through the link above_
 
 ***
 
 ### Project Launch Guide:
 
-Note: Step 5 will have to be run occasionally when there are database changes to be initialized or to be made. Step 6 will have to be run occasionally whenever there are changes to anything under `static/` folder or to be initialized.
+Note: Step 2 will have to be run occasionally when there are database changes to be initialized or to be made.
 
 1. Run the default command after activating the virtualenv
-'''bash
+
+```bash
 # venv/Scripts/activate OR source venv/bin/activate
 make
-'''
+```
 
 2. _Run database migration_
 
@@ -72,7 +72,7 @@ make migrate
 
 3. Hopefully, it worked for you 👍
 
-4. Exit the project via
+4. Exit the project
 ```bash
 make exit
 ```
