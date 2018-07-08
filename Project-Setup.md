@@ -12,7 +12,7 @@
 
 ### Installation Guide:
 
-Note: Steps 8, and 9 are optional.
+Note: Step 9 is optional.
 
 0. **IMPORTANT!** Decide where to keep the project and **clone the repo using the [clone the repo](https://github.com/CodeTheChangeUBC/reBOOT) on the home page**
 1. Install Python 2.7.15 and pip. Linked above
@@ -30,31 +30,25 @@ Note: Steps 8, and 9 are optional.
 pip install virtualenv
 ```
 
-4. Without going inside the project, start a new virtual environment
+4. Inside the repo, use the setup command
 
 ```bash
-virtualenv [env_name] # ie) virtualenv envreboot
+cd reBOOT/
+make setup
 ```
 
 5. Launch your virtualenv
 
 ```bash
 # Windows
-[env_name]\Scripts\activate # ie) envreboot\Scripts\activate
+venv\Scripts\activate
 # macOS / Linux
-source [env_name]/bin/activate # ie) source envreboot/Scripts/activate
-```
-
-6. Change directory into repo and install dependencies
-
-```bash
-cd reBOOT/
-pip install -r requirements.txt
+source venv/bin/activate
 ```
 
 7. Make a local copy of the `.env.sample` file and rename it to `.env`
 
-8. _Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link_
+8. Install rabbitMQ using `brew install rabbitmq` on a Mac or the above link
 
 9. _Install Heroku CLI through the link above_
 
@@ -62,49 +56,24 @@ pip install -r requirements.txt
 
 ### Project Launch Guide:
 
-Note: Steps 2, and 3 are OPTIONAL. Step 5 will have to be run occasionally when there are database changes to be initialized or to be made. Step 6 will have to be run occassionally whenever there are changes to anything under `static/` folder or to be initialized.
+Note: Step 5 will have to be run occasionally when there are database changes to be initialized or to be made. Step 6 will have to be run occasionally whenever there are changes to anything under `static/` folder or to be initialized.
 
-1. Run your PostgreSQL local database
+1. Run the default command after activating the virtualenv
+'''bash
+# venv/Scripts/activate OR source venv/bin/activate
+make
+'''
 
-2. _Run a RabbitMQ server on a terminal (Sub-screen 1)_
-
-```bash
-rabbitmq-server # Starts up the AMQP broker server
-```
-
-3. _Run a Celery worker on another terminal (Sub-screen 2) after activating virtualenv. Note: Step 3 always depends on step 2._
+2. _Run database migration_
 
 ```bash
-# [env_name]/Scripts/activate OR source [env_name]/bin/activate
-cd reBOOT/
-celery worker -A reboot # Starts the job worker
+make migrate
 ```
 
-4. Now onto the main terminal (Main 1). Activate virtualenv and cd into the project
+3. Hopefully, it worked for you 👍
 
+4. Exit the project via
 ```bash
-# [env_name]/Scripts/activate OR source [env_name]/bin/activate
-cd reBOOT/
 ```
-
-5. Run database migration
-
-```bash
-python manage.py migrate
-```
-
-6. Collect staticfiles (This will probably the most common cause for server error 500 page showing up.)
-
-```bash
-python manage.py collectstatic --no-input
-```
-
-7. Launch the project
-
-```bash
-python manage.py runserver
-```
-
-8. Hopefully, it worked for you 👍
   
   
